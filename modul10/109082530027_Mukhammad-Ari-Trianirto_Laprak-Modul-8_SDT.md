@@ -2,792 +2,945 @@
 <p align="center">Mukhammad Ari Trianirto - 109082530027</p>
 
 ## Dasar Teori
-Queue (antrean) merupakan salah satu bentuk struktur data linear yang beroperasi menggunakan prinsip FIFO (First In First Out), di mana elemen data yang pertama kali dimasukkan ke dalam antrean akan menjadi elemen pertama yang diakses atau dikeluarkan [1]. Berbeda dengan stack yang membatasi akses hanya pada satu ujung teratas (Top), seluruh operasi pada queue melibatkan dua ujung pintu akses yang terpisah, yaitu penambahan elemen baru pada bagian belakang antrean yang disebut Tail dan pengambilan elemen pada bagian depan antrean yang disebut Head [1]. Karakteristik ini menyerupai sistem antrean di dunia nyata, seperti antrean loket tiket, serta berperan penting dalam komputasi modern seperti penjadwalan proses CPU, pengelolaan antrean cetak (print spooling), hingga manajemen paket data pada jaringan [1].   
+Rekursif merupakan suatu proses pengulangan dengan cara kesamaan-diri, di mana sebuah sub program (fungsi atau prosedur) memanggil dirinya sendiri selama kondisi pemanggilan masih terpenuhi [1]. Penggunaan sub program memberikan manfaat signifikan dalam pemrograman, seperti meningkatkan keterbacaan (*readability*), memecah program menjadi bagian yang lebih kecil (*modularity*), serta memungkinkan penggunaan ulang kode (*reusability*) [1]. Agar dapat berjalan dengan benar dan tidak mengalami perulangan tanpa batas, sebuah sub program rekursif wajib memenuhi dua kriteria utama, yaitu memiliki kondisi berhenti (*special condition* atau *base case*) serta mekanisme pemanggilan diri sendiri dengan parameter yang mendekati kondisi berhenti tersebut [1]. Meskipun pendekatan rekursif menghasilkan penulisan algoritma yang lebih singkat dan mudah dipahami, metode ini memiliki kekurangan secara algoritmis karena memerlukan alokasi memori tambahan untuk menyimpan *activation record* serta variabel lokal pada *stack* memori di setiap pemanggilannya [1], [3].
 
-Secara struktural, queue dapat diimplementasikan menggunakan dua pendekatan representasi memori, yaitu representasi pointer (linked list) secara dinamis dan representasi tabel (array) secara statis [2]. Pada representasi pointer (baik menggunakan singly linked list maupun doubly linked list), jumlah elemen antrean bersifat tidak terbatas selama memori tersedia karena melibatkan manajemen memori berupa alokasi dan dealokasi node secara dinamis, di mana antrean dinyatakan kosong apabila pointer Head dan Tail bernilai Nil [2]. Sebaliknya, representasi tabel memanfaatkan array berindeks dengan kapasitas maksimum tertentu (IMax atau NMax) tanpa manajemen memori dinamis, yang terbagi ke dalam tiga alternatif mekanisme pergerakan indeks: Alternatif 1 dengan posisi Head diam di indeks awal dan Tail bergerak maju (mengharuskan pergeseran seluruh elemen maju saat elemen dihapus), Alternatif 2 dengan Head dan Tail yang sama-sama bergerak maju (lebih efisien namun dapat memicu kondisi penuh semu ketika Tail mencapai batas IMax), serta Alternatif 3 (circular buffer) di mana indeks Head dan Tail dapat berputar kembali ke indeks awal untuk mengatasi penuh semu tanpa perlu menggeser elemen [2].   
+Berbeda dengan struktur data linear seperti *list*, *stack*, dan *queue*, *Tree* (pohon) merupakan struktur data *non-linear* yang direpresentasikan sebagai graf tak berarah yang terhubung dan tidak mengandung sirkuit [1]. Suatu *Tree* memiliki karakteristik khusus, yakni dapat berupa pohon kosong (*empty tree*), hanya memiliki tepat satu simpul tanpa pendahulu yang disebut akar (*root*), dan setiap simpul lainnya hanya memiliki tepat satu simpul pendahulu (*parent*) [1]. Dalam struktur *Tree*, terdapat beberapa terminologi fundamental seperti anak (*child*), saudara kandung (*sibling*), lintasan (*path*), derajat (*degree*) atau jumlah anak pada simpul, daun (*leaf*) yang berderajat nol, simpul dalam (*internal nodes*), serta tinggi atau kedalaman pohon (*height*/*depth*) [1]. Salah satu jenis *Tree* yang paling banyak digunakan adalah *Binary Tree*, yaitu pohon di mana setiap simpul maksimal hanya memiliki dua anak (*left child* dan *right child*) [2]. Pengembangan dari *Binary Tree* yang terurut disebut *Binary Search Tree* (BST), yang menerapkan aturan bahwa seluruh nilai pada *left subtree* harus lebih kecil dari *parent*-nya, sedangkan seluruh nilai pada *right subtree* harus lebih besar dari *parent*-nya [2].
 
-Operasi fundamental dalam Abstract Data Type (ADT) Queue bertumpu pada dua prosedur utama, yakni penyisipan elemen (Insert atau Enqueue) dan penghapusan elemen (Delete atau Dequeue), yang didukung oleh fungsi primitif seperti CreateQueue, isEmpty, isFull, dan printInfo [3]. Pada operasi Enqueue, elemen baru selalu disisipkan di posisi paling akhir (Tail)—pada representasi pointer dilakukan dengan mengalokasikan elemen baru P, mengarahkan (Q.tail)->next = P, lalu memperbarui Q.tail = P, sedangkan pada representasi tabel dilakukan dengan memajukan indeks Tail sebelum menyimpan nilai data ke dalam array [3]. Sebaliknya, operasi Dequeue mengambil elemen yang berada paling depan (Head), yaitu dengan menampung elemen Q.head ke variabel sementara P lalu menggeser Q.head ke elemen berikutnya (P->next) pada representasi pointer, atau dengan menggeser elemen maupun memajukan posisi indeks Head sesuai alternatif tabel yang digunakan [3].
+Implementasi *Binary Search Tree* (BST) memanfaatkan pendekatan rekursif dan *pointer* untuk menjalankan berbagai operasi dasar secara efisien, meliputi penyisipan data (*Insert*), pembaruan data (*Update*) yang memerlukan regenerasi apabila melanggar aturan BST, pencarian data (*Search*) menggunakan perbandingan dari *root* ke cabang kiri atau kanan, serta penghapusan simpul (*Delete*) yang dibagi menjadi kasus penghapusan *leaf*, simpul dengan satu anak, dan simpul dengan dua anak [2]. Selain itu, sifat keterurutan BST memungkinkan pencarian nilai terkecil melalui simpul paling kiri (*Most-Left*) dan nilai terbesar melalui simpul paling kanan (*Most-Right*) [2]. Untuk mengunjungi seluruh simpul dalam *Binary Tree* tepat satu kali, digunakan metode penelusuran (*traversal*) yang terdiri dari tiga pola utama secara rekursif: *Pre-order* dengan urutan kunjungan akar–kiri–kanan (*Root, Left, Right*), *In-order* dengan urutan kiri–akar–kanan (*Left, Root, Right*) yang sekaligus menghasilkan data terurut pada BST, serta *Post-order* dengan urutan kiri–kanan–akar (*Left, Right, Root*) [3].
 
 ## Guided 
 
-### 1. Queue Representasi Pointer
+### 1. Rekursif
 
-#### Queue.h
+#### rekursif.h
 
 ```C++
-#ifndef QUEUE_H_INCLUDE
-#define QUEUE_H_INCLUDE
+#ifndef REKURSIF_H
+#define REKURSIF_H
 
-#include <iostream>
-using namespace std;
-
-#define Nil NULL
-
-typedef bool boolean;
-typedef int infotype;
-typedef struct elmQ *address;
-
-struct elmQ {
-    infotype info;
-    address next;
-};
-
-struct queue {
-    address head, tail;
-};
-
-boolean isEmpty(queue Q);
-void CreateQueue(queue &Q);
-address alokasi(infotype X);
-void dealokasi(address P);
-address findElm(queue Q, infotype X);
-boolean fFindElm(queue Q, address P);
-void insert(queue &Q, address P);
-void deleteQueue(queue &Q, address &P);
-void printInfo(queue Q);
-int nbList(queue Q);
-void delAll(queue &Q);
+// Deklarasi fungsi rekursif pangkat 2.
+int pangkat_2(int x);
 
 #endif
 ```
 
-### queue.cpp
+### rekursif.cpp
 
 ```C++
-#include "queue.h"
+#include "rekursif.h"
 
-boolean isEmpty(queue Q) {
-    return (Q.head == Nil);
+// implementasi fungsi rekrusif pangkat 2.
+int pangkat_2(int x) {
+    // kondisi khusus (base case).
+    if (x == 0) {
+        return 1;
+    }// Pemanggilan fungsi itu sendiri (recursive case).
+    else {
+        return 2 * pangkat_2(x -1);
+    }
+}
+```
+
+### main.cpp
+
+```C++
+#include <iostream>
+#include "rekursif.h"
+
+using namespace std;
+
+int main() {
+    int x;
+
+    cout << "Menghitung pangkat 2 secara rekursif" << endl;
+    cout << "Masukkan nilai x: ";
+    cin >> x;
+
+    if (x < 0) {
+        cout << "Nilai x harus lebih besar atau sama dengan 0." << endl;
+    } else {
+        cout << "2^" << x << " = " << pangkat_2(x) << endl;
+    }
+
+    return 0;
+}
+```
+Program ini mengimplementasikan konsep fungsi rekursif dalam bahasa C++ untuk menghitung hasil perpangkatan bilangan 2 (2^x) yang dipisahkan ke dalam tiga berkas, yaitu `rekursif.h`, `rekursif.cpp`, dan `main.cpp`. Fungsi `pangkat_2(int x)` bekerja dengan menerapkan dua kriteria utama rekursif: kondisi berhenti (*base case*) yang mengembalikan nilai `1` apabila `x == 0`, serta pemanggilan diri sendiri (*recursive case*) yang mengembalikan hasil `2 * pangkat_2(x - 1)` selama nilai `x` lebih besar dari 0. Pada fungsi utama (`main.cpp`), program menerima input bilangan bulat `x` dari pengguna, melakukan validasi agar nilai `x` tidak negatif, lalu memanggil fungsi rekursif tersebut untuk menampilkan hasil perhitungan ke layar.
+
+### 2. Binary Search Tree (BST)
+
+#### bst.h
+
+```C++
+#ifndef BST_H
+#define BST_H
+#define Nil NULL
+
+#include <iostream>
+using namespace std;
+
+typedef struct BST *node;
+
+struct BST
+{
+    int angka;
+    node left, right;
+};
+
+typedef node BinTree;
+
+bool isEmpty(BinTree tree);
+void createTree(BinTree &tree);
+node alokasi(int angka);
+void dealokasi(node nodeHapus);
+
+void insertNode(BinTree &tree, node nodeBaru);
+void searchByData(BinTree tree, int angka);
+void preOrder(BinTree tree);
+void inOrder(BinTree tree);
+void postOrder(BinTree tree);
+
+bool deleteNode(BinTree &tree, int angka);
+node mostRight(BinTree tree);
+node mostLeft(BinTree tree);
+void deleteTree(BinTree &tree);
+int size(BinTree tree);
+int height(BinTree tree);
+#endif
+```
+
+### bst.cpp
+
+```C++
+#include "bst.h"
+#include <iostream>
+
+using namespace std;
+// NOTE : parameter tree disini maksudnya merujuk ke node; baik itu node root atau node lain dari tree
+
+bool isEmpty(BinTree tree)
+{
+    if (tree == Nil)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
-void CreateQueue(queue &Q) {
-    Q.head = Nil;
-    Q.tail = Nil;
+void createTree(BinTree &tree)
+{
+    tree = Nil;
 }
 
-address alokasi(infotype X) {
-    address P = new (nothrow) elmQ;
+node alokasi(int angkaInput)
+{
+    node nodeBaru = new BST;
+    nodeBaru->angka = angkaInput;
+    nodeBaru->left = Nil;
+    nodeBaru->right = Nil;
+    return nodeBaru;
+}
+
+void dealokasi(node nodeHapus)
+{
+    delete nodeHapus;
+}
+
+void insertNode(BinTree &tree, node nodeBaru)
+{
+    if (tree == Nil)
+    {
+        tree = nodeBaru;
+        cout << "Node " << nodeBaru->angka << " berhasil ditambahkan ke dalam tree!" << endl;
+        return;
+    }
+    else if (nodeBaru->angka < tree->angka)
+    {
+        insertNode(tree->left, nodeBaru);
+    }
+    else if (nodeBaru->angka > tree->angka)
+    {
+        insertNode(tree->right, nodeBaru);
+    }
+}
+
+void searchByData(BinTree tree, int angkaCari)
+{
+    if (isEmpty(tree) == true)
+    {
+        cout << "Tree kosong!" << endl;
+    }
+    else
+    {
+        node nodeBantu = tree;
+        node parent = Nil;
+        bool ketemu = false;
+        while (nodeBantu != Nil)
+        {
+            if (angkaCari < nodeBantu->angka)
+            {
+                parent = nodeBantu;
+                nodeBantu = nodeBantu->left;
+            }
+            else if (angkaCari > nodeBantu->angka)
+            {
+                parent = nodeBantu;
+                nodeBantu = nodeBantu->right;
+            }
+            else if (angkaCari == nodeBantu->angka)
+            {
+                ketemu = true;
+                break;
+            }
+        }
+        if (ketemu == false)
+        {
+            cout << "Data tidak ditemukan" << endl;
+        }
+        else if (ketemu == true)
+        {
+            cout << "Data ditemukan didalam tree!" << endl;
+            cout << "Data Angka : " << nodeBantu->angka << endl;
+
+            // menampilkan parentnya & pengecekan sibling
+            node sibling = Nil;
+            if (parent != Nil)
+            {
+                cout << "Parent : " << parent->angka << endl;
+                if (parent->left == nodeBantu)
+                {
+                    sibling = parent->right;
+                }
+                else if (parent->right == nodeBantu)
+                {
+                    sibling = parent->left;
+                }
+            }
+            else
+            {
+                cout << "Parent : - (node root)" << endl;
+            }
+
+            // menampilkan siblingnya
+            if (sibling != Nil)
+            {
+                cout << "Sibling : " << sibling->angka << endl;
+            }
+            else
+            {
+                cout << "Sibling : - " << endl;
+            }
+
+            // menampilkan childnya
+            if (nodeBantu->left != Nil)
+            {
+                cout << "Child kiri : " << nodeBantu->left->angka << endl;
+            }
+            else if (nodeBantu->left == Nil)
+            {
+                cout << "Child kiri : -" << endl;
+            }
+            if (nodeBantu->right != Nil)
+            {
+                cout << "Child kanan : " << nodeBantu->right->angka << endl;
+            }
+            else if (nodeBantu->right == Nil)
+            {
+                cout << "Child kanan : -" << endl;
+            }
+        }
+    }
+}
+
+void preOrder(BinTree tree)
+{ // tengah - kiri - kanan atau root - child kiri - child kanan
+    if (tree == Nil)
+    {
+        return;
+    }
+    cout << tree->angka << " - ";
+    preOrder(tree->left);
+    preOrder(tree->right);
+}
+
+void inOrder(BinTree tree)
+{ // kiri - tengah - kanan atau child kiri - root - child kanan
+    if (tree == Nil)
+    {
+        return;
+    }
+    inOrder(tree->left);
+    cout << tree->angka << " - ";
+    inOrder(tree->right);
+}
+
+void postOrder(BinTree tree)
+{ // kiri - kanan - tengah atau child kiri - child kanan - root
+    if (tree == Nil)
+    {
+        return;
+    }
+    postOrder(tree->left);
+    postOrder(tree->right);
+    cout << tree->angka << " - ";
+}
+
+bool deleteNode(BinTree &tree, int angka)
+{
+    if (tree == Nil)
+    {
+        return false; // data tidak ditemukan di subtree ini
+    }
+    else
+    {
+        if (angka < tree->angka)
+        {
+            return deleteNode(tree->left, angka);
+        }
+        else if (angka > tree->angka)
+        {
+            return deleteNode(tree->right, angka);
+        }
+        else
+        {
+            // jika node yang mau dihapus ditemukan
+            // Case 1 : node yang mau dihapus adalah leaf
+            if (tree->left == Nil && tree->right == Nil)
+            {
+                node tmp = tree;
+                tree = Nil;
+                dealokasi(tmp);
+            }
+            // Case 2 : node yang mau dihapus hanya punya right child
+            else if (tree->left == Nil)
+            {
+                node tmp = tree;
+                tree = tree->right;
+                dealokasi(tmp);
+            }
+            // Case 3 : node yang mau dihapus hanya punya left child
+            else if (tree->right == Nil)
+            {
+                node tmp = tree;
+                tree = tree->left;
+                dealokasi(tmp);
+            }
+            // Case 4 : jika node yang mau dihapus punya dua child, maka ambil mostleft dari subtree kanan untuk menggantikan node yang mau dihapus
+            else
+            {
+                // mostleft dari subtree kanan = node successor (node penerus)
+                node successor = mostLeft(tree->right);
+                // salin data successor ke node saat ini
+                tree->angka = successor->angka;
+                // hapus successor pada subtree kanan
+                return deleteNode(tree->right, successor->angka);
+            }
+            return true; // berhasil dihapus
+        }
+    }
+}
+
+node mostRight(BinTree tree)
+{
+    while (tree->right != Nil)
+    {
+        tree = tree->right;
+    }
+    return tree;
+}
+
+node mostLeft(BinTree tree)
+{
+    while (tree->left != Nil)
+    {
+        tree = tree->left;
+    }
+    return tree;
+}
+
+void deleteTree(BinTree &tree)
+{
+    if (tree == Nil)
+    {
+        return;
+    }
+    else
+    {
+        deleteTree(tree->left);
+        deleteTree(tree->right);
+        dealokasi(tree);
+        tree = Nil;
+    }
+}
+
+int size(BinTree tree)
+{ // mengembalikan jumlah semua node
+    if (isEmpty(tree) == true)
+    {
+        return 0;
+    }
+    else
+    {
+        return 1 + size(tree->left) + size(tree->right);
+    }
+    cout << endl;
+}
+
+int height(BinTree tree)
+{ // mengembalikan jumlah level tree
+    if (isEmpty(tree) == true)
+    {
+        return -1; // tree kosong jika height = -1
+    }
+    else
+    {
+        int hl = height(tree->left);
+        int hr = height(tree->right);
+        int maxHeight;
+        if (hl > hr)
+        {
+            maxHeight = hl;
+        }
+        else
+        {
+            maxHeight = hr;
+        }
+        return 1 + maxHeight;
+    }
+    cout << endl;
+}
+```
+
+### main.cpp
+
+```C++
+#include <iostream>
+#include "bst.h"
+
+using namespace std;
+
+int main()
+{
+    BinTree tree;
+    createTree(tree);
+
+    int pilih, angka;
+
+    do
+    {
+        cout << "========= MENU BST =========" << endl;
+        cout << "1. Insert Node" << endl;
+        cout << "2. Delete Node" << endl;
+        cout << "3. Search Data" << endl;
+        cout << "4. Tampilkan PreOrder" << endl;
+        cout << "5. Tampilkan InOrder" << endl;
+        cout << "6. Tampilkan PostOrder" << endl;
+        cout << "7. Size Tree (jumlah node)" << endl;
+        cout << "8. Height Tree (tinggi level)" << endl;
+        cout << "9. Tampilkan mostright" << endl;
+        cout << "10. Tampilkan mostleft" << endl;
+        cout << "11. Delete Seluruh Tree" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "pilihan anda : ";
+        cin >> pilih;
+        cout << endl;
+
+        switch (pilih)
+        {
+        case 1:
+            cout << "Masukkan angka: ";
+            cin >> angka;
+            insertNode(tree, alokasi(angka));
+            cout << endl;
+            break;
+
+        case 2:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+            }
+            else
+            {
+                cout << "Masukkan angka yang ingin dihapus: ";
+                cin >> angka;
+                if (deleteNode(tree, angka))
+                {
+                    cout << "Data " << angka << " berhasil dihapus!" << endl;
+                }
+                else
+                {
+                    cout << "Data " << angka << " tidak ditemukan!" << endl;
+                }
+            }
+            cout << endl;
+            break;
+
+        case 3:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+            }
+            else
+            {
+                cout << "Masukkan angka yang ingin dicari: ";
+                cin >> angka;
+                searchByData(tree, angka);
+            }
+            cout << endl;
+            break;
+
+        case 4:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+            }
+            else
+            {
+                cout << "PreOrder : ";
+                preOrder(tree);
+                cout << endl;
+            }
+            cout << endl;
+            break;
+
+        case 5:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+            }
+            else
+            {
+                cout << "InOrder : ";
+                inOrder(tree);
+                cout << endl;
+            }
+            cout << endl;
+            break;
+
+        case 6:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+            }
+            else
+            {
+                cout << "PostOrder : ";
+                postOrder(tree);
+                cout << endl;
+            }
+            cout << endl;
+            break;
+
+        case 7:
+            cout << "Size Tree = " << size(tree) << endl;
+            cout << endl;
+            break;
+
+        case 8:
+            cout << "Height Tree = " << height(tree) << endl;
+            cout << endl;
+            break;
+
+        case 9:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+                cout << endl;
+            }
+            else
+            {
+                cout << "Mostright : " << mostRight(tree)->angka << endl;
+                cout << endl;
+            }
+            break;
+
+        case 10:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+                cout << endl;
+            }
+            else
+            {
+                cout << "Mostleft : " << mostLeft(tree)->angka << endl;
+                cout << endl;
+            }
+            break;
+
+        case 11:
+            if (isEmpty(tree) == true)
+            {
+                cout << "Tree kosong!" << endl;
+            }
+            else
+            {
+                deleteTree(tree);
+                cout << "Seluruh tree berhasil dihapus!" << endl;
+            }
+            cout << endl;
+            break;
+
+        case 0:
+            cout << "Keluar dari program..." << endl;
+            break;
+
+        default:
+            cout << "Pilihan tidak valid!" << endl;
+            break;
+        }
+
+    } while (pilih != 0);
+
+    return 0;
+}
+```
+Program ini mengimplementasikan *Abstract Data Type* (ADT) *Binary Search Tree* (BST) berbasis *pointer* yang terstruktur dalam berkas `bst.h`, `bst.cpp`, dan `main.cpp` dengan antarmuka menu interaktif. Struktur data dibangun menggunakan `struct BST` yang menyimpan data bilangan bulat (`angka`) beserta dua *pointer* penunjuk anak (`left` dan `right`). Program menyediakan berbagai operasi fundamental BST secara rekursif maupun iteratif, meliputi penambahan simpul (`insertNode`), pencarian data beserta informasi *parent*, *sibling*, dan *child* (`searchByData`), penelusuran pohon (*traversal*) secara `preOrder`, `inOrder`, dan `postOrder`, penghapusan simpul dengan penanganan empat kasus termasuk penggantian *successor* menggunakan *most-left* dari *subtree* kanan (`deleteNode`), pencarian nilai ekstrem (`mostLeft` dan `mostRight`), perhitungan jumlah simpul (`size`) dan tinggi pohon (`height`), hingga penghapusan seluruh pohon dari memori (`deleteTree`).
+
+## Unguided
+
+### 1. Implementasi ADT Binary Search Tree (BST)
+
+#### bstree.h
+```cpp
+#ifndef BSTREE_H
+#define BSTREE_H
+#define Nil NULL
+
+#include <iostream>
+using namespace std;
+
+typedef int infotype;
+typedef struct Node *address;
+
+struct Node {
+    infotype info;
+    address left;
+    address right;
+};
+
+address alokasi(infotype x);
+void insertNode(address &root, infotype x);
+address findNode(infotype x, address root);
+void printInorder(address root);
+void InOrder(address root);
+
+#endif
+```
+
+#### bstree.cpp
+```C++
+#include "bstree.h"
+
+address alokasi(infotype x) {
+    address P = new Node;
     if (P != Nil) {
-        P->info = X;
-        P->next = Nil;
+        P->info = x;
+        P->left = Nil;
+        P->right = Nil;
     }
     return P;
 }
 
-void dealokasi(address P) {
-    delete P;
-}
-
-address findElm(queue Q, infotype X) {
-    address P = Q.head;
-    while (P != Nil) {
-        if (P->info == X) {
-            return P;
-        }
-        P = P->next;
+void insertNode(address &root, infotype x) {
+    if (root == Nil) {
+        root = alokasi(x);
+    } else if (x < root->info) {
+        insertNode(root->left, x);
+    } else if (x > root->info) {
+        insertNode(root->right, x);
     }
-    return Nil;
+    // Jika x == root->info (duplikat), tidak disisipkan kembali
 }
 
-boolean fFindElm(queue Q, address P) {
-    address R = Q.head;
-    while (R != Nil) {
-        if (R == P) {
-            return true;
-        }
-        R = R->next;
-    }
-    return false;
-}
-
-void insert(queue &Q, address P) {
-    if (isEmpty(Q)) {
-        Q.head = P;
-        Q.tail = P;
+address findNode(infotype x, address root) {
+    if (root == Nil || root->info == x) {
+        return root;
+    } else if (x < root->info) {
+        return findNode(x, root->left);
     } else {
-        (Q.tail)->next = P;
-        Q.tail = P;
+        return findNode(x, root->right);
     }
 }
 
-void deleteQueue(queue &Q, address &P) {
-    P = Q.head;
-    if (Q.head == Q.tail) {
-        Q.head = Nil;
-        Q.tail = Nil;
-    } else {
-        Q.head = P->next;
-    }
-    P->next = Nil;
-}
-
-void printInfo(queue Q) {
-    if (isEmpty(Q)) {
-        cout << "Queue kosong" << endl;
-    } else {
-        address P = Q.head;
-        while (P != Nil) {
-            cout << P->info << " ";
-            P = P->next;
-        }
-        cout << endl;
+void printInorder(address root) {
+    if (root != Nil) {
+        printInorder(root->left);
+        cout << root->info << " - ";
+        printInorder(root->right);
     }
 }
 
-int nbList(queue Q) {
-    int jumlah = 0;
-    address P = Q.head;
-    while (P != Nil) {
-        jumlah++;
-        P = P->next;
-    }
-    return jumlah;
-}
-
-void delAll(queue &Q) {
-    address P;
-    while (!isEmpty(Q)) {
-        deleteQueue(Q, P);
-        dealokasi(P);
-    }
-}
-```
-
-### main.cpp
-
-```C++
-#include <iostream>
-#include "queue.h"
-using namespace std;
-
-int main() {
-    queue Q;
-    address P;
-
-    CreateQueue(Q);
-    cout << "isEmpty : " << isEmpty(Q) << endl;
-    printInfo(Q);
-
-    insert(Q, alokasi(5));
-    insert(Q, alokasi(2));
-    insert(Q, alokasi(7));
-    cout << "Setelah insert 5, 2, 7" << endl;
-    printInfo(Q);
-    cout << "nbList ; " << nbList(Q) << endl;
-
-    P = findElm(Q, 2);
-    if (P != Nil) {
-        cout << "findElm(2) ketemu, info = " << P->info << endl;
-        cout << "fFindElm(9) tidak ketemu" << endl;
-    }
-    if (findElm(Q, 9) == Nil) {
-        cout << "findElm(9) tidak ketemu" << endl;
-    }
-
-    deleteQueue(Q, P);
-    cout << "Setelah delete, elemen yang keluar = " << P->info << endl;
-    dealokasi(P);
-    printInfo(Q);
-
-    delAll(Q);
-    cout << "Setelah delAll" << endl;
-    printInfo(Q);
-    cout << "isEmpty : " << isEmpty(Q) << endl;
-
-    return 0;
-}
-```
-Program ini mengimplementasikan *Abstract Data Type* (ADT) *Queue* menggunakan representasi fisik *pointer* (*singly linked list*) secara dinamis yang terdiri dari elemen bertipe `elmQ` (`info` bertipe *integer* dan *pointer* `next`) serta penanda `head` dan `tail`. Di dalam fungsi `main`, antrean diinisialisasi menggunakan `CreateQueue(Q)` sehingga kondisi awal kosong (`head` dan `tail` bernilai `Nil`), kemudian diisi tiga elemen berturut-turut (`5`, `2`, dan `7`) pada bagian akhir antrean (`tail`) melalui prosedur `insert` dan fungsi `alokasi`. Selanjutnya, program menguji pencarian alamat elemen menggunakan `findElm` dan `fFindElm`, mengeluarkan elemen paling depan (`5`) dari posisi `head` menggunakan prosedur `deleteQueue(Q, P)` disertai pembebasan memori melalui `dealokasi(P)`, hingga akhirnya mengosongkan seluruh sisa elemen antrean menggunakan prosedur `delAll(Q)`.
-
-### 2. Queue Representasi Table
-
-#### Queue.h
-
-```C++
-#ifndef QUEUE_H
-#define QUEUE_H
-
-#include <iostream>
-using namespace std;
-
-const int MAKSIMAL = 5;
-
-struct queue {
-    string nama[MAKSIMAL];
-    int head;
-    int tail;
-};
-
-bool isFull(queue Q);
-bool isEmpty(queue Q);
-void CreateQueue(queue &Q);
-void enQueue(queue &Q, string nama);
-void deQueue(queue &Q);
-void viewQueue(queue Q);
-
-#endif
-```
-
-### queue.cpp
-
-```C++
-#include "queue.h"
-#include <iostream>
-
-using namespace std;
-
-// NOTE : 
-// Implementasi 1 = head diam, tail bergerak (Queue Linear Statis, kerana head nya tetap diam)
-// Implementasi 2 = head bergerak, tail bergerak (Queue Linear Dinamis, karena head & tail nya sama-sama bergerak)
-// Implementasi 3 = head dan tail berputar (Queue Circular, karena jika udh mentok tapi masih ada space, diputar sehingga tail bisa ada didepan head)
-
-bool isEmpty(queue Q){
-    if(Q.head == -1 && Q.tail == -1){
-        return true;
-    } else {
-        return false;
-    }
-}
-
-//isFull implmenetasi 1 & 2
-bool isFull(queue Q){
-    if(Q.tail == MAKSIMAL - 1){
-        return true;
-    } else {
-        return false;
-    }
-}
-
-// //isFull implementasi 3
-// bool isFull(queue Q){
-//     if((Q.tail + 1) % MAKSIMAL == Q.head){
-//         return true;
-//     } else {
-//         return false;
-//     }
-// }
-
-void CreateQueue(queue &Q){ //terbentuk queue dengan head = -1 dan tail = -1 
-    Q.head = -1;
-    Q.tail = -1;
-}
-
-
-//enqueue implementasi 1 & 2
-void enQueue(queue &Q, string nama){
-    if(isFull(Q) == true){
-        cout << "Queue sudah penuh!" << endl;
-    } else {
-        if(isEmpty(Q) == true){
-            Q.head = Q.tail = 0;
-        } else {
-            Q.tail++;
-        }
-        Q.nama[Q.tail] = nama;
-        cout << "nama " << nama << " berhasil ditambahkan kedalam queue!" << endl;
-    }
-}
-
-// //enQueue implementasi 3
-// void enQueue(queue &Q, string nama){
-//     if(isFull(Q) == true){
-//         cout << "Queue sudah penuh!" << endl;
-//     } else {
-//         if(isEmpty(Q) == true){
-//             Q.head = Q.tail = 0;
-//         } else {
-//             Q.tail = (Q.tail + 1) % MAKSIMAL; // bergerak melingkar
-//         }
-//         Q.nama[Q.tail] = nama;
-//         cout << "nama " << nama << " berhasil ditambahkan kedalam queue!" << endl;
-//     }
-// }
-
-//dequeue implementasi 1
-void deQueue(queue &Q){
-    if(isEmpty(Q) == true){
-        cout << "Queue kosong!" << endl;
-    } else {
-        cout << "Mengahapus data " << Q.nama[Q.head] << "..." << endl;
-        for(int i = 0; i < Q.tail; i++){
-            Q.nama[i] =  Q.nama[i+1];
-        }
-        Q.tail--;
-        if(Q.tail < 0){ //kalo semua isi queue nya udh dikelaurin, set head & tail ke -1
-            Q.head = -1;
-            Q.tail = -1;
-        }
-    }
-}
-
-// //dequeue implementasi 2
-// void deQueue(queue &Q){
-//     if(isEmpty(Q) == true){
-//         cout << "Queue kosong!" << endl;
-//     } else {
-//         cout << "Mengahapus data " << Q.nama[Q.head] << "..." << endl;
-//         Q.head++;
-//         if(Q.head > Q.tail){ //kalo elemennya udh abis (head akan lebih 1 dari tail), maka reset ulang head & tail ke -1
-//             Q.head = -1;
-//             Q.tail = -1;
-//         }
-//     }
-// }
-
-// //deQueue implementasi 3
-// void deQueue(queue &Q){
-//     if(isEmpty(Q) == true){
-//         cout << "Queue kosong!" << endl;
-//     } else {
-//         cout << "Mengahapus data " << Q.nama[Q.head] << "..." << endl;
-//         if(Q.head == Q.tail){ //kalo elemennya tinggal 1, langsungkan saja head & tail nya reset ke -1
-//             Q.head = -1;
-//             Q.tail = -1;
-//         } else {
-//             Q.head = (Q.head + 1) % MAKSIMAL; // bergerak melingkar
-//         }
-//     }
-// }
-
-//viewQueue implementasi 1 & 2
-void viewQueue(queue Q){
-    if(isEmpty(Q) == true){
-        cout << "Queue kosong!" << endl;
-    } else {
-        for(int i = Q.head; i <= Q.tail; i++){
-            cout << i -  Q.head + 1 << ". " << Q.nama[i] << endl;
-        }
-    }
-    cout << endl;
-}
-
-// //viewQueue implementasi 3
-// void viewQueue(queue Q){
-//     if(isEmpty(Q) == true){
-//         cout << "Queue kosong!" << endl;
-//     } else {
-//         int i = Q.head;
-//         int count = 1;
-//         while(true){
-//             cout << count << ". " << Q.nama[i] << endl;
-//             if(i == Q.tail){
-//                 break;
-//             }
-//             i = (i + 1) % MAKSIMAL;
-//             count++;
-//         }   
-//     }
-// }
-```
-
-### main.cpp
-
-```C++
-#include "queue.h"
-#include <iostream>
-
-using namespace std;
-
-int main(){
-    queue Q;
-
-    CreateQueue(Q);
-    enQueue(Q, "Dimas");
-    enQueue(Q, "Arvin");
-    enQueue(Q, "Rizal");
-    enQueue(Q, "Hafizh");
-    enQueue(Q, "Fathur");
-    enQueue(Q, "Daffa");
-    cout << endl;
-
-    cout << "--- Isi Queue Setelah enQueue ---" << endl;
-    viewQueue(Q);
-    cout << endl;
-
-    deQueue(Q);
-    deQueue(Q);
-    deQueue(Q);
-    deQueue(Q);
-    // deQueue(Q);
-    // deQueue(Q);
-    cout << endl;
-
-    cout << "--- Isi Queue Setelah deQueue ---" << endl;
-    viewQueue(Q);
-
-    return 0;
-}
-```
-Program ini mengimplementasikan ADT *Queue* menggunakan representasi tabel (*array* statis) berkapasitas maksimal 5 elemen (`MAKSIMAL = 5`) bertipe `string` dengan penanda indeks `head` dan `tail` yang diinisialisasi ke nilai `-1` saat antrean kosong. Kode program pada `queue.cpp` mendemonstrasikan tiga alternatif mekanisme antrean *array*, di mana kode yang aktif menerapkan Alternatif 1 (`head` diam di indeks `0` dan `tail` bergerak maju), serta menyertakan blok komentar untuk Alternatif 2 (`head` dan `tail` bergerak maju) dan Alternatif 3 (*circular queue* menggunakan operasi modulo `% MAKSIMAL`). Pada fungsi `main`, dilakukan enam kali pemanggilan `enQueue` sehingga lima nama pertama berhasil masuk ke antrean sedangkan nama keenam (`"Daffa"`) ditolak karena antrean sudah penuh (`isFull`), kemudian diikuti empat kali pemanggilan `deQueue` yang menghapus elemen dari indeks `head` sekaligus menggeser sisa elemen maju satu indeks ke depan sehingga menyisakan satu elemen terakhir (`"Fathur"`).
-
-## Unguided
-
-### 1. Implementasi ADT Queue Menggunakan Array (Alternatif 1)
-
-#### queue.h
-```cpp
-#ifndef QUEUE_H
-#define QUEUE_H
-
-#include <iostream>
-using namespace std;
-
-typedef int infotype;
-
-struct Queue {
-    infotype info[5];
-    int head;
-    int tail;
-};
-
-void createQueue(Queue &Q);
-bool isEmptyQueue(Queue Q);
-bool isFullQueue(Queue Q);
-void enqueue(Queue &Q, infotype x);
-infotype dequeue(Queue &Q);
-void printInfo(Queue Q);
-
-#endif
-```
-
-#### queue.cpp
-```C++
-#include "queue.h"
-
-void createQueue(Queue &Q) {
-    Q.head = -1;
-    Q.tail = -1;
-}
-
-bool isEmptyQueue(Queue Q) {
-    return (Q.head == -1 && Q.tail == -1);
-}
-
-bool isFullQueue(Queue Q) {
-    return (Q.tail == 4); // Maksimal indeks 4 karena array[5]
-}
-
-void enqueue(Queue &Q, infotype x) {
-    if (isFullQueue(Q)) {
-        cout << "Queue penuh!" << endl;
-    } else {
-        if (isEmptyQueue(Q)) {
-            Q.head = 0;
-            Q.tail = 0;
-        } else {
-            Q.tail++;
-        }
-        Q.info[Q.tail] = x;
-    }
-}
-
-infotype dequeue(Queue &Q) {
-    infotype x = -1; 
-    if (isEmptyQueue(Q)) {
-        cout << "Queue kosong!" << endl;
-    } else {
-        x = Q.info[Q.head]; // Elemen terdepan selalu di indeks head (0)
-        if (Q.head == Q.tail) {
-            // Jika hanya tersisa 1 elemen, kembalikan ke kondisi kosong
-            createQueue(Q);
-        } else {
-            // Menggeser semua elemen maju satu indeks ke depan (Alternatif 1)
-            for (int i = 0; i < Q.tail; i++) {
-                Q.info[i] = Q.info[i + 1];
-            }
-            Q.tail--;
-        }
-    }
-    return x;
-}
-
-void printInfo(Queue Q) {
-    cout << Q.head << " - " << Q.tail << " \t| ";
-    if (isEmptyQueue(Q)) {
-        cout << "empty queue" << endl;
-    } else {
-        for (int i = Q.head; i <= Q.tail; i++) {
-            cout << Q.info[i] << " ";
-        }
-        cout << endl;
-    }
+void InOrder(address root) {
+    printInorder(root);
 }
 ```
 
 #### main.cpp
 ```C++
 #include <iostream>
-#include "queue.h"
+#include "bstree.h"
 
 using namespace std;
 
 int main() {
     cout << "Hello world!" << endl;
-    Queue Q;
-    createQueue(Q);
-    
-    cout << "---------------------------" << endl;
-    cout << " H - T \t| Queue Info" << endl;
-    cout << "---------------------------" << endl;
-    
-    printInfo(Q);
-    enqueue(Q, 5); printInfo(Q);
-    enqueue(Q, 2); printInfo(Q);
-    enqueue(Q, 7); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    enqueue(Q, 4); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    
+    address root = Nil;
+    insertNode(root, 1);
+    insertNode(root, 2);
+    insertNode(root, 6);
+    insertNode(root, 4);
+    insertNode(root, 5);
+    insertNode(root, 3);
+    insertNode(root, 6);
+    insertNode(root, 7);
+    InOrder(root);
     return 0;
 }
 ```
 
 #### Output Unguided 1 :
 ##### Output 1
-![Screenshot Output Unguided 1_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/week10/unguided-1/Screenshot-unguided-1.png)
+![Screenshot Output Unguided 1_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul10/unguided-1/Screenshot-unguided-1.png)
 
-Program ini mengimplementasikan Abstract Data Type (ADT) Queue menggunakan representasi array statis berkapasitas 5 elemen dengan mekanisme Alternatif 1. Pada mekanisme ini, nilai indeks head dibuat statis (diam) di indeks 0 apabila antrean tidak kosong, sedangkan indeks tail bergerak menyesuaikan jumlah elemen yang masuk. Saat fungsi enqueue dipanggil, tail akan bertambah nilainya. Sebaliknya, saat fungsi dequeue dipanggil untuk mengeluarkan elemen terdepan, seluruh elemen yang tersisa di belakangnya harus digeser maju secara manual ke indeks sebelumnya (Q.info[i] = Q.info[i+1]), lalu nilai tail dikurangi satu. Meskipun merepresentasikan sistem antrean di dunia nyata (orang bergeser maju jika antrean depannya kosong), mekanisme penggeseran memori array ini memiliki komputasi yang kurang efisien jika ukuran data besar.
+Program ini mengimplementasikan Abstract Data Type (ADT) Binary Search Tree (BST) berbasis linked list (pointer) yang terbagi ke dalam berkas bstree.h, bstree.cpp, dan main.cpp. Setiap simpul direpresentasikan oleh struct Node yang menyimpan data bertipe integer (info) serta dua pointer anak (left dan right). Proses penambahan data dilakukan secara rekursif melalui prosedur insertNode, di mana nilai yang lebih kecil dari root->info disisipkan ke left subtree, nilai yang lebih besar disisipkan ke right subtree, dan nilai duplikat (seperti angka 6 yang dimasukkan dua kali pada main.cpp) diabaikan. Selain menyediakan fungsi pencarian rekursif findNode, program menampilkan seluruh isi pohon menggunakan penelusuran In-order (printInorder / InOrder) dengan urutan Left–Root–Right, sehingga data yang dimasukkan secara acak tetap tercetak terurut secara menaik (1 - 2 - 3 - 4 - 5 - 6 - 7 -).
 
-### 2. Implementasi ADT Queue Menggunakan Array (Alternatif 2)
+### 2. Menghitung Jumlah Node, Total Info, dan Kedalaman BST
 
-#### queue.h
+#### bstree.h
 ```C++
-#ifndef QUEUE_H
-#define QUEUE_H
+#ifndef BSTREE_H
+#define BSTREE_H
+#define Nil NULL
 
 #include <iostream>
 using namespace std;
 
 typedef int infotype;
+typedef struct Node *address;
 
-struct Queue {
-    infotype info[5];
-    int head;
-    int tail;
+struct Node {
+    infotype info;
+    address left;
+    address right;
 };
 
-void createQueue(Queue &Q);
-bool isEmptyQueue(Queue Q);
-bool isFullQueue(Queue Q);
-void enqueue(Queue &Q, infotype x);
-infotype dequeue(Queue &Q);
-void printInfo(Queue Q);
+address alokasi(infotype x);
+void insertNode(address &root, infotype x);
+address findNode(infotype x, address root);
+void printInorder(address root);
+void InOrder(address root);
+
+int hitungJumlahNode(address root);
+int hitungTotalInfo(address root, int start);
+int hitungKedalaman(address root, int start);
+
+// Fungsi pembungkus agar sesuai dengan pemanggilan di main.cpp
+int hitungNode(address root);
+int hitungTotal(address root);
 
 #endif
 ```
 
-#### queue.cpp
+#### bstree.cpp
 ```C++
-#include "queue.h"
+#include "bstree.h"
 
-void createQueue(Queue &Q) {
-    Q.head = -1;
-    Q.tail = -1;
+address alokasi(infotype x) {
+    address P = new Node;
+    if (P != Nil) {
+        P->info = x;
+        P->left = Nil;
+        P->right = Nil;
+    }
+    return P;
 }
 
-bool isEmptyQueue(Queue Q) {
-    return (Q.head == -1 && Q.tail == -1);
-}
-
-// Pada Alternatif 2, antrean dikatakan benar-benar penuh 
-// HANYA JIKA tail sudah mencapai indeks akhir DAN head berada di indeks awal (0)
-bool isFullQueue(Queue Q) {
-    return (Q.tail == 4 && Q.head == 0); 
-}
-
-void enqueue(Queue &Q, infotype x) {
-    if (isFullQueue(Q)) {
-        cout << "Queue penuh!" << endl;
-    } else {
-        if (isEmptyQueue(Q)) {
-            Q.head = 0;
-            Q.tail = 0;
-            Q.info[Q.tail] = x;
-        } else {
-            // Cek kondisi antrean penuh "semu" (tail di akhir, tapi head > 0)
-            if (Q.tail == 4 && Q.head > 0) {
-                // Geser seluruh elemen ke depan untuk menciptakan ruang kosong
-                int geser = Q.head;
-                for (int i = Q.head; i <= Q.tail; i++) {
-                    Q.info[i - geser] = Q.info[i];
-                }
-                Q.tail = Q.tail - geser;
-                Q.head = 0; // Kembalikan head ke 0 setelah digeser
-            }
-            Q.tail++;
-            Q.info[Q.tail] = x;
-        }
+void insertNode(address &root, infotype x) {
+    if (root == Nil) {
+        root = alokasi(x);
+    } else if (x < root->info) {
+        insertNode(root->left, x);
+    } else if (x > root->info) {
+        insertNode(root->right, x);
     }
 }
 
-infotype dequeue(Queue &Q) {
-    infotype x = -1; 
-    if (isEmptyQueue(Q)) {
-        cout << "Queue kosong!" << endl;
+address findNode(infotype x, address root) {
+    if (root == Nil || root->info == x) {
+        return root;
+    } else if (x < root->info) {
+        return findNode(x, root->left);
     } else {
-        x = Q.info[Q.head];
-        if (Q.head == Q.tail) {
-            // Jika hanya tersisa 1 elemen, kembalikan ke kondisi kosong
-            createQueue(Q);
-        } else {
-            // Pada Alternatif 2, elemen TIDAK digeser saat dequeue,
-            // melainkan indeks head yang bergerak maju.
-            Q.head++;
-        }
+        return findNode(x, root->right);
     }
-    return x;
 }
 
-void printInfo(Queue Q) {
-    cout << Q.head << " - " << Q.tail << " \t| ";
-    if (isEmptyQueue(Q)) {
-        cout << "empty queue" << endl;
-    } else {
-        for (int i = Q.head; i <= Q.tail; i++) {
-            cout << Q.info[i] << " ";
-        }
-        cout << endl;
+void printInorder(address root) {
+    if (root != Nil) {
+        printInorder(root->left);
+        cout << root->info << " - ";
+        printInorder(root->right);
     }
+}
+
+void InOrder(address root) {
+    printInorder(root);
+}
+
+int hitungJumlahNode(address root) {
+    if (root == Nil) {
+        return 0;
+    }
+    return 1 + hitungJumlahNode(root->left) + hitungJumlahNode(root->right);
+}
+
+int hitungTotalInfo(address root, int start) {
+    if (root == Nil) {
+        return start;
+    }
+    return start + root->info + hitungTotalInfo(root->left, 0) + hitungTotalInfo(root->right, 0);
+}
+
+int hitungKedalaman(address root, int start) {
+    if (root == Nil) {
+        return start;
+    }
+    int kiri = hitungKedalaman(root->left, start + 1);
+    int kanan = hitungKedalaman(root->right, start + 1);
+    return (kiri > kanan) ? kiri : kanan;
+}
+
+int hitungNode(address root) {
+    return hitungJumlahNode(root);
+}
+
+int hitungTotal(address root) {
+    return hitungTotalInfo(root, 0);
 }
 ```
 
 #### main.cpp
 ```C++
 #include <iostream>
-#include "queue.h"
+#include "bstree.h"
 
 using namespace std;
 
 int main() {
     cout << "Hello world!" << endl;
-    Queue Q;
-    createQueue(Q);
-    
-    cout << "---------------------------" << endl;
-    cout << " H - T \t| Queue Info" << endl;
-    cout << "---------------------------" << endl;
-    
-    printInfo(Q);
-    enqueue(Q, 5); printInfo(Q);
-    enqueue(Q, 2); printInfo(Q);
-    enqueue(Q, 7); printInfo(Q);
-    
-    // Perhatikan nilai head akan bertambah (bergerak) saat dequeue
-    dequeue(Q); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    
-    enqueue(Q, 4); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    dequeue(Q); printInfo(Q);
-    
+    address root = Nil;
+    insertNode(root, 1);
+    insertNode(root, 2);
+    insertNode(root, 6);
+    insertNode(root, 4);
+    insertNode(root, 5);
+    insertNode(root, 3);
+    insertNode(root, 6);
+    insertNode(root, 7);
+    InOrder(root);
+    cout << "\n";
+    cout << "kedalaman : " << hitungKedalaman(root, 0) << endl;
+    cout << "jumlah node : " << hitungNode(root) << endl;
+    cout << "total : " << hitungTotal(root) << endl;
     return 0;
 }
 ```
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/week10/unguided-2/Screenshot-unguided-2.png)
+![Screenshot Output Unguided 2_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul10/unguided-2/Screenshot-unguided-2.png)
 
-Program ini memodifikasi implementasi ADT Queue array statis dengan menerapkan mekanisme Alternatif 2. Pada mekanisme ini, setiap kali elemen dihapus melalui prosedur dequeue, kita tidak lagi membuang waktu komputasi untuk menggeser seluruh sisa elemen ke depan; sebagai gantinya, indeks head dibiarkan bergerak maju menunjuk ke elemen berikutnya. Namun, pergerakan head ini akan memicu munculnya kondisi penuh "semu", yaitu ketika nilai tail sudah menabrak indeks maksimum array (Q.tail == 4) meskipun sebenarnya masih ada ruang kosong di indeks awal yang ditinggalkan oleh head (Q.head > 0). Untuk mengatasi kondisi penuh semu tersebut, pada fungsi enqueue ditambahkan logika khusus: jika tail mencapai batas akhir namun antrean belum benar-benar penuh, seluruh elemen akan digeser beramai-ramai ke indeks 0 (indeks head direset menjadi 0 dan tail disesuaikan) agar elemen baru tetap dapat disisipkan.
+Program ini memperluas ADT Binary Search Tree (BST) dari latihan sebelumnya dengan menambahkan tiga fungsi rekursif untuk menganalisis struktur pohon, yaitu hitungJumlahNode, hitungTotalInfo, dan hitungKedalaman. Fungsi hitungJumlahNode (dipanggil melalui hitungNode) menghitung total simpul secara rekursif dengan mengembalikan 0 saat mencapai Nil dan menjumlahkan 1 untuk setiap simpul beserta anak kiri dan kanannya, sehingga menghasilkan 7. Fungsi hitungTotalInfo (dipanggil melalui hitungTotal) mengakumulasikan seluruh nilai info pada setiap simpul yang dikunjungi, menghasilkan total 28 ($1+2+3+4+5+6+7$). Sementara itu, fungsi hitungKedalaman menelusuri setiap cabang dari root dengan menaikkan parameter start sebesar 1 di tiap level, lalu membandingkan kedalaman maksimum antara left subtree dan right subtree hingga diperoleh kedalaman maksimal sebesar 5.  
 
-### 3. Implementasi ADT Queue Menggunakan Array (Alternatif 3 / Circular Queue)
+### 3. Traversal Pre-Order dan Post-Order pada Binary Search Tree
 
-#### queue.h
+#### bstree.h
 
 ```C++
-#ifndef QUEUE_H
-#define QUEUE_H
+#ifndef BSTREE_H
+#define BSTREE_H
+#define Nil NULL
 
 #include <iostream>
 using namespace std;
 
 typedef int infotype;
-const int MAKSIMAL = 5;
+typedef struct Node *address;
 
-struct Queue {
-    infotype info[MAKSIMAL];
-    int head;
-    int tail;
+struct Node {
+    infotype info;
+    address left;
+    address right;
 };
 
-void createQueue(Queue &Q);
-bool isEmptyQueue(Queue Q);
-bool isFullQueue(Queue Q);
-void enqueue(Queue &Q, infotype x);
-infotype dequeue(Queue &Q);
-void printInfo(Queue Q);
+address alokasi(infotype x);
+void insertNode(address &root, infotype x);
+address findNode(infotype x, address root);
+void printInorder(address root);
+void printPreorder(address root);
+void printPostorder(address root);
 
 #endif
 ```
 
-#### queue.cpp
+#### bstree.cpp
 ```C++
-#include "queue.h"
+#include "bstree.h"
 
-void createQueue(Queue &Q) {
-    Q.head = -1;
-    Q.tail = -1;
+address alokasi(infotype x) {
+    address P = new Node;
+    if (P != Nil) {
+        P->info = x;
+        P->left = Nil;
+        P->right = Nil;
+    }
+    return P;
 }
 
-bool isEmptyQueue(Queue Q) {
-    return (Q.head == -1 && Q.tail == -1);
-}
-
-// Pada Alternatif 3, antrean penuh jika indeks setelah tail adalah head
-// Operasi modulo (%) digunakan agar indeks berputar (4 + 1) % 5 = 0
-bool isFullQueue(Queue Q) {
-    return ((Q.tail + 1) % MAKSIMAL == Q.head); 
-}
-
-void enqueue(Queue &Q, infotype x) {
-    if (isFullQueue(Q)) {
-        cout << "Queue penuh!" << endl;
-    } else {
-        if (isEmptyQueue(Q)) {
-            Q.head = 0;
-            Q.tail = 0;
-        } else {
-            // Tail bergerak maju dengan konsep melingkar
-            Q.tail = (Q.tail + 1) % MAKSIMAL;
-        }
-        Q.info[Q.tail] = x;
+void insertNode(address &root, infotype x) {
+    if (root == Nil) {
+        root = alokasi(x);
+    } else if (x < root->info) {
+        insertNode(root->left, x);
+    } else if (x > root->info) {
+        insertNode(root->right, x);
     }
 }
 
-infotype dequeue(Queue &Q) {
-    infotype x = -1; 
-    if (isEmptyQueue(Q)) {
-        cout << "Queue kosong!" << endl;
+address findNode(infotype x, address root) {
+    if (root == Nil || root->info == x) {
+        return root;
+    } else if (x < root->info) {
+        return findNode(x, root->left);
     } else {
-        x = Q.info[Q.head];
-        if (Q.head == Q.tail) {
-            // Jika hanya tersisa 1 elemen, kembalikan ke kondisi kosong
-            createQueue(Q);
-        } else {
-            // Head bergerak maju dengan konsep melingkar
-            Q.head = (Q.head + 1) % MAKSIMAL;
-        }
+        return findNode(x, root->right);
     }
-    return x;
 }
 
-void printInfo(Queue Q) {
-    cout << Q.head << " - " << Q.tail << " \t| ";
-    if (isEmptyQueue(Q)) {
-        cout << "empty queue" << endl;
-    } else {
-        // Loop khusus untuk mencetak elemen yang melingkar
-        int i = Q.head;
-        while (true) {
-            cout << Q.info[i] << " ";
-            if (i == Q.tail) {
-                break;
-            }
-            i = (i + 1) % MAKSIMAL;
-        }
-        cout << endl;
+void printInorder(address root) {
+    if (root != Nil) {
+        printInorder(root->left);
+        cout << root->info << " - ";
+        printInorder(root->right);
+    }
+}
+
+void printPreorder(address root) {
+    if (root != Nil) {
+        cout << root->info << " - ";
+        printPreorder(root->left);
+        printPreorder(root->right);
+    }
+}
+
+void printPostorder(address root) {
+    if (root != Nil) {
+        printPostorder(root->left);
+        printPostorder(root->right);
+        cout << root->info << " - ";
     }
 }
 ```
@@ -795,56 +948,56 @@ void printInfo(Queue Q) {
 #### main.cpp
 ```C++
 #include <iostream>
-#include "queue.h"
+#include "bstree.h"
 
 using namespace std;
 
 int main() {
-    cout << "Hello world!" << endl;
-    Queue Q;
-    createQueue(Q);
-    
-    cout << "---------------------------" << endl;
-    cout << " H - T \t| Queue Info" << endl;
-    cout << "---------------------------" << endl;
-    
-    printInfo(Q);
-    enqueue(Q, 5); printInfo(Q);
-    enqueue(Q, 2); printInfo(Q);
-    enqueue(Q, 7); printInfo(Q);
-    enqueue(Q, 4); printInfo(Q); // Tail ada di indeks 3
-    
-    dequeue(Q); printInfo(Q); // Head maju ke 1
-    dequeue(Q); printInfo(Q); // Head maju ke 2
-    
-    // Antrean saat ini menyisakan 2 elemen, tetapi indeks 0 dan 1 sudah kosong.
-    // Memasukkan 2 elemen baru untuk memaksa Tail berputar ke indeks 0
-    enqueue(Q, 1); printInfo(Q); // Tail maju ke 4
-    enqueue(Q, 9); printInfo(Q); // Tail berputar (4+1)%5 ke 0!
-    
+    address root = Nil;
+
+    // Urutan insert sesuai ilustrasi Tree (Gambar 10-18)
+    insertNode(root, 6);
+    insertNode(root, 4);
+    insertNode(root, 7);
+    insertNode(root, 2);
+    insertNode(root, 5);
+    insertNode(root, 1);
+    insertNode(root, 3);
+
+    cout << "Pre-order  : ";
+    printPreorder(root);
+    cout << endl;
+
+    cout << "Post-order : ";
+    printPostorder(root);
+    cout << endl;
+
     return 0;
 }
 ```
 ### Output Unguided 3 :
 
 ##### Output 1
-![Screenshot Output Unguided 3_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/week10/unguided-3/Screenshot-unguided-3.png)
+![Screenshot Output Unguided 3_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul10/unguided-3/Screenshot-unguided-3.png)
 
 
-Program ini memecahkan kelemahan dari representasi array Alternatif 1 (komputasi geser yang lambat) dan Alternatif 2 (kondisi penuh semu) dengan mengimplementasikan ADT Queue melalui mekanisme Alternatif 3 (Circular Buffer / Berputar). Pada mekanisme ini, indeks head dan tail dibiarkan bergerak maju saat operasi dequeue dan enqueue dilakukan, tetapi indeks tersebut akan diputar kembali ke awal (indeks 0) apabila telah melewati batas akhir array. Perputaran ini diwujudkan secara matematis menggunakan operator modulo (% MAKSIMAL). Sebagai contoh, pada program main, setelah beberapa kali proses enqueue dan dequeue, batas array indeks 4 akan tersentuh. Ketika angka 9 ditambahkan pada antrean, indeks tail tidak mengalami out-of-bounds ke angka 5, melainkan dieksekusi sebagai (4 + 1) % 5 sehingga tail kembali menunjuk ke indeks 0 yang memang sedang kosong ditinggalkan oleh head [14].
+Program ini mengimplementasikan dua metode penelusuran (traversal) rekursif pada Binary Search Tree (BST), yaitu printPreorder dan printPostorder, untuk menampilkan struktur pohon sesuai ilustrasi pada soal (dengan 6 sebagai root, 4 dan 7 sebagai anaknya, 2 dan 5 sebagai anak dari 4, serta 1 dan 3 sebagai anak dari 2). Prosedur printPreorder mengunjungi simpul dengan urutan Root–Left–Right, sehingga mencetak 6 - 4 - 2 - 1 - 3 - 5 - 7 -. Sementara itu, prosedur printPostorder mengunjungi simpul dengan urutan Left–Right–Root, sehingga mencetak seluruh simpul anak terlebih dahulu sebelum parent-nya dan menghasilkan keluaran 1 - 3 - 2 - 5 - 4 - 7 - 6 -. 
 
 ## Kesimpulan
-Berdasarkan praktikum Modul 8 mengenai Struktur Data Queue, dapat disimpulkan beberapa hal berikut:
-1. **Prinsip Operasi FIFO (*First In First Out*)**: *Queue* (antrean) merupakan struktur data linear yang beroperasi dengan prinsip FIFO. Seluruh operasi penambahan data atau elemen baru (*enqueue*) selalu disisipkan melalui satu ujung yang disebut `Tail` (belakang), sedangkan operasi penghapusan atau pengambilan elemen (*dequeue*) selalu dilakukan melalui ujung yang berlawanan yaitu `Head` (depan).
-2. **Representasi *Pointer* (Dinamis)**: Implementasi *Queue* berbasis *pointer* (*linked list*) sangat bergantung pada manajemen memori, yaitu alokasi *node* baru saat *enqueue* dan dealokasi memori saat *dequeue*. Pendekatan ini membuat kapasitas antrean menjadi dinamis (tidak terbatas selama memori tersedia) dan efisien secara komputasi karena tidak mengharuskan pergeseran sisa data ke depan.
-3. **Representasi Tabel / *Array* (Statis)**: Implementasi *Queue* menggunakan *array* memiliki batas kapasitas maksimum dan memunculkan tiga alternatif pengaturan penanda indeks: 
-   - **Alternatif 1**: `Head` statis di indeks 0. Kurang efisien karena membutuhkan komputasi pergeseran seluruh sisa elemen secara manual setiap kali *dequeue* dilakukan.
-   - **Alternatif 2**: `Head` dan `Tail` bergerak maju secara linier. Lebih efisien tanpa pergeseran elemen saat *dequeue*, namun rentan memicu masalah antrean penuh "semu" yang memaksa program melakukan pergeseran massal jika `Tail` sudah menyentuh batas indeks maksimal.
-   - **Alternatif 3 (*Circular Queue*)**: Paling efisien dan optimal. `Head` dan `Tail` bergerak maju namun akan berputar kembali ke indeks awal (menggunakan operator modulo) saat melewati batas akhir *array*, sehingga terhindar dari komputasi pergeseran data sekaligus mencegah munculnya antrean penuh semu.
+
+Berdasarkan praktikum Modul 10 mengenai Rekursif dan Struktur Data *Tree*, dapat disimpulkan beberapa hal berikut:
+
+1. **Konsep dan Kriteria Rekursif**: Fungsi rekursif bekerja dengan memanggil dirinya sendiri untuk menyelesaikan masalah yang terpola secara lebih ringkas dan terstruktur. Agar tidak terjadi perulangan tak terbatas, fungsi rekursif wajib memiliki dua elemen utama, yaitu kondisi berhenti (*base case*) dan pemanggilan diri sendiri (*recursive case*) yang mendekati kondisi berhenti tersebut, seperti yang diimplementasikan pada perhitungan pangkat 2 maupun operasi pada *tree*.
+2. **Struktur Data Non-Linear *Binary Search Tree* (BST)**: Berbeda dengan struktur data linear, *Tree* merupakan struktur data *non-linear* berbentuk hierarki yang terdiri dari *root*, *parent*, *child*, dan *leaf*. Pada *Binary Search Tree* (BST) berbasis *pointer*, setiap simpul maksimal memiliki dua anak dengan aturan keterurutan: nilai pada *left subtree* selalu lebih kecil daripada *parent*, sedangkan nilai pada *right subtree* selalu lebih besar daripada *parent*.
+3. **Operasi Dasar dan Analisis BST**: Implementasi BST menggunakan pendekatan rekursif dan manajemen memori dinamis (*alokasi* dan *dealokasi*) mempermudah berbagai operasi seperti penyisipan (`insertNode`), pencarian (`findNode`/`searchByData`), penghapusan simpul (`deleteNode`), serta pencarian nilai ekstrem (*most-left* untuk nilai terkecil dan *most-right* untuk nilai terbesar). Selain itu, rekursi memungkinkan penghitungan properti pohon secara langsung, meliputi jumlah seluruh simpul (`hitungJumlahNode`/`size`), total akumulasi nilai (`hitungTotalInfo`), serta kedalaman atau tinggi pohon (`hitungKedalaman`/`height`).
+4. **Metode Penelusuran (*Traversal*)**: Pengunjungan seluruh simpul pada *Binary Tree* dilakukan melalui tiga metode utama secara rekursif:
+   - ***Pre-order* (*Root–Left–Right*)**: Mengunjungi akar terlebih dahulu sebelum menelusuri cabang kiri dan kanan.
+   - ***In-order* (*Left–Root–Right*)**: Menelusuri cabang kiri, akar, lalu cabang kanan; pada BST, metode ini selalu menghasilkan keluaran data yang terurut secara menaik.
+   - ***Post-order* (*Left–Right–Root*)**: Mengunjungi seluruh simpul anak terlebih dahulu sebelum *parent*-nya, yang sangat berguna dalam proses penghapusan seluruh pohon (*deleteTree*).
 
 ## Referensi
-[1] R. Munir dan L. Lidya, Algoritma dan Pemrograman dalam Bahasa Pascal, C, dan C++, Edisi Keenam. Bandung: Informatika, 2020.
+[1] R. Munir dan L. Lidya, *Algoritma dan Pemrograman dalam Bahasa Pascal, C, dan C++*, Edisi Keenam. Bandung: Informatika, 2020.
 
-[2] M. A. Pratama dan H. Santoso, "Analisis Perbandingan Kinerja Implementasi Struktur Data Queue Berbasis Pointer Linked List dan Array Circular Buffer," Jurnal Teknologi Informasi dan Ilmu Komputer (JTIIK), vol. 10, no. 2, hal. 215-222, 2023.
+[2] E. P. Malau dan H. P. Sirait, "Implementasi Teknik Binary Search Tree Pada Pencarian Data Penduduk," *KAKIFIKOM (Kumpulan Artikel Karya Ilmiah Fakultas Ilmu Komputer)*, vol. 3, no. 2, hal. 87–94, Okt. 2021.
 
-[3] R. Wulandari dan D. Setiawan, "Implementasi Abstract Data Type (ADT) Queue dengan Prinsip FIFO Menggunakan Bahasa Pemrograman C++," Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK), vol. 7, no. 4, hal. 1410-1418, 2023.
+[3] H. Li, "Binary Tree's Recursion Traversal Algorithm and Its Improvement," *Journal of Computer and Communications*, vol. 4, no. 7, pp. 42–47, May 2016.
