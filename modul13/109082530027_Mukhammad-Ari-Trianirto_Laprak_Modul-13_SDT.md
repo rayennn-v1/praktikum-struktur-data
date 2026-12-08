@@ -1659,9 +1659,9 @@ int main() {
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul13/unguided-2.1/Screenshot-unguided-2.png)
+![Screenshot Output Unguided 2_1](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul13/unguided-2/Screenshot-unguided-2.1.png)
 
-![Screenshot Output Unguided 2_2](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul13/unguided-2.2/Screenshot-unguided-2.png)
+![Screenshot Output Unguided 2_2](https://raw.githubusercontent.com/rayennn-v1/praktikum-struktur-data/main/modul13/unguided-2/Screenshot-unguided-2.2.png)
 
 Program ini mengimplementasikan Abstract Data Type (ADT) Circular Singly Linked List untuk mengelola data mahasiswa (nama, nim, jenis_kelamin, dan ipk) yang terbagi ke dalam berkas circularlist.h, circularlist.cpp, dan main.cpp. Karakteristik utama struktur ini adalah pointer next pada elemen terakhir selalu menunjuk kembali ke elemen pertama (L.First), sehingga membentuk siklus tertutup. Program menyediakan 11 operasi dasar meliputi createList, alokasi, dealokasi, penyisipan (insertFirst, insertAfter, insertLast), penghapusan (deleteFirst, deleteAfter, deleteLast), pencarian berdasarkan NIM (findElm), serta penampilan seluruh elemen (printInfo) menggunakan perulangan do-while hingga kembali ke L.First. Pada main.cpp, fungsi createData digunakan untuk menyusun 8 data mahasiswa dengan kombinasi insertFirst, insertLast, dan insertAfter berdasarkan hasil pencarian findElm, sehingga seluruh data mahasiswa tercetak terurut dari NIM 01 (Ali) hingga NIM 08 (Hilmi). 
 
